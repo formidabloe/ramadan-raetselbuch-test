@@ -1,10 +1,10 @@
 import { $, merke, schicke, zeigeFehler } from './gemeinsam.js';
 import { zeichneTitel, zeichneAuswahl, passeAn } from './titelbild.js';
-import { FARBEN } from './titel.js';
+import { FARBEN, grossName } from './titel.js';
 const f = $('f'), themen = [...f.querySelectorAll('[name=themen]')];
 let seed, reihenfolge = []; // Themen in der Reihenfolge, in der sie gewählt wurden, so stehen sie auch im Buch
 const stufe = (a) => (a <= 5 ? 0 : a === 6 ? 1 : a === 7 ? 2 : a === 8 ? 3 : 4);
-const name = () => f.elements.name.value.trim();
+const name = () => grossName(f.elements.name.value.trim());
 
 function setzeThemen(liste) { reihenfolge = liste; themen.forEach((t) => { t.checked = liste.includes(t.value); }); if (themen.some((t) => t.checked && t.closest('.mehr'))) zeigeAlle(); }
 function zeigeAlle() { $('themen').classList.add('alle'); $('alle').hidden = true; $('alle').setAttribute('aria-expanded', 'true'); }
@@ -47,6 +47,7 @@ passeAn($('titelbild')); f.querySelectorAll('.mini').forEach(passeAn); zeige(); 
 f.addEventListener('input', (e) => { if (e.target.id !== 'name') return; zeige(); zeichneAuswahl(name()); if (!$('f-name').hidden) pruefe('name'); }); // schon beim Tippen, sonst springt die Seite unter dem nächsten Klick weg
 f.addEventListener('change', (e) => {
   const { name: feld, value, checked } = e.target;
+  if (feld === 'name') e.target.value = name();
   if (feld === 'themen') reihenfolge = checked ? [...reihenfolge, value] : reihenfolge.filter((t) => t !== value);
   if (feld === 'alter') { $('stufe').value = stufe(+value); $('stufe-feld').hidden = false; }
   zeige(); if (feld in REGELN && feld !== 'name' && !$('f-' + feld).hidden) pruefe(feld);

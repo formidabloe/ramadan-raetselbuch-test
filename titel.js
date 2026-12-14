@@ -18,6 +18,8 @@ export const FARBEN = {
   tuerkis: { acc: '#39706f', line: '#326463', ...TON },
 };
 
+// Am Handy wird der Name schnell klein getippt. Im Buch beginnt er immer groß
+export const grossName = (n) => n.replace(/^\p{L}/u, (z) => z.toLocaleUpperCase('de'));
 export const genitiv = (n) => (/[sßxz]$/i.test(n) ? n + '’' : n + 's');
 const stern = (x, y, s, farbe, deck = 0.8) => `<svg class="a" style="left:${x}px;top:${y}px" width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z" fill="${farbe}" opacity="${deck}"/></svg>`;
 export const sterne = (f, liste) => liste.map(([x, y, s]) => stern(x, y, s, f)).join('');
